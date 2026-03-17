@@ -1,7 +1,6 @@
-# DotNetCoreBackEndIntegration
-# API.Work
+# VRLBioVeriSys
 
-**API.Work** is a modular, scalable, and maintainable .NET Web API project that implements **CQRS**, centralized **logging**, and **AutoMapper** to build a clean architecture with separation of concerns and high testability.
+**VRLBioVeriSys** is a modular, scalable, and maintainable .NET 10 Web API project that implements **CQRS**, centralized **logging**, and **AutoMapper** to build a clean architecture with separation of concerns and high testability for a biometric verification system.
 
 ---
 
@@ -25,7 +24,7 @@
 
 ## Project Overview
 
-API.Work is designed to provide a robust framework for enterprise-grade Web APIs following best practices such as **CQRS** (Command Query Responsibility Segregation), **centralized structured logging** with Serilog, and **object mapping** using AutoMapper. This separation promotes maintainability, scalability, and cleaner code.
+VRLBioVeriSys is designed to provide a robust framework for enterprise-grade Web APIs following best practices such as **CQRS** (Command Query Responsibility Segregation), **centralized structured logging** with Serilog, and **object mapping** using AutoMapper. This separation promotes maintainability, scalability, and cleaner code.
 
 ---
 
@@ -33,14 +32,12 @@ API.Work is designed to provide a robust framework for enterprise-grade Web APIs
 
 The solution is divided into layered projects, each with a clear responsibility:
 
-| Layer                        | Responsibility                                     |
-|------------------------------|--------------------------------------------------	|
-| **API.Work.Presentation**    | REST API endpoints, request validation, controllers|
-| **API.Work.Application**     | Business logic, command and query handlers			|
-| **API.Work.Application.Contracts** | DTOs and interface contracts                 |
-| **API.Work.Domain**          | Core business entities and domain logic			|
-| **API.Work.Domain.Shared**   | Shared kernel: common utilities and base classes	|
-| **API.Work.EntityFramework** | Data access implementation with Entity Framework	|
+| Layer                        | Responsibility                                       |
+|------------------------------|------------------------------------------------------|
+| **VRLBioVeriSys.WebAPI**     | REST API endpoints, request validation, controllers  |
+| **VRLBioVeriSys.Application**| Application services, business logic, validation     |
+| **VRLBioVeriSys.Domain**     | Core business entities and domain logic              |
+| **VRLBioVeriSys.EntityFrameWork** | Data access implementation with Entity Framework |
 
 ---
 
@@ -58,7 +55,7 @@ The solution is divided into layered projects, each with a clear responsibility:
 
 ## Tech Stack
 
-- **.NET 9** (or your .NET version)  
+- **.NET 10**  
 - **MediatR** for CQRS and mediator pattern  
 - **Serilog** for structured logging  
 - **AutoMapper** for object-to-object mapping  
@@ -93,15 +90,85 @@ Two levels of authorization are implemented:
 
 ### Prerequisites
 
-- [.NET 9.0.0 SDK](https://dotnet.microsoft.com/en-us/download)  
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download)  
 - PostgreSQL  
 - IDE like Visual Studio or VS Code  
 
 ### Clone & Run
 
 ```bash
-git clone https://github.com/your-repo/api.work.git
-cd api.work
+git clone https://github.com/your-repo/clean-architecture.git
+cd clean-architecture
 dotnet restore
 dotnet build
-dotnet run --project src/API.Work.Presentation
+dotnet run --project VRLBioVeriSys.WebAPI
+```
+
+---
+
+## Configuration
+
+- **Database**: Update the `DefaultConnection` string in `appsettings.json` to point to your PostgreSQL instance.  
+- **Migrations**: Apply Entity Framework Core migrations using:
+
+```bash
+dotnet ef database update --project VRLBioVeriSys.EntityFrameWork --startup-project VRLBioVeriSys.WebAPI
+```
+
+- **JWT Settings**: Set `JwtSetting:Key`, `Issuer`, `Audience`, and `DurationsInMinutes` in `appsettings.json` to match your environment.
+
+---
+
+## Usage
+
+- Start the API and navigate to the Swagger UI (usually at `https://localhost:{port}/swagger`) to explore and test endpoints.  
+- Use the authentication endpoints to obtain a JWT, then authorize requests in Swagger using the generated token.  
+- Typical modules include users, roles, role claims, permissions, biometric devices, and related operations.
+
+---
+
+## Logging
+
+- Logging is configured with **Serilog** for structured logs.  
+- Logs can be written to console and file sinks (configure in `appsettings.json` or Serilog configuration).  
+- Use log correlation IDs and structured properties to trace requests across layers.
+
+---
+
+## Object Mapping (AutoMapper)
+
+- AutoMapper profiles live in the application layer and handle mapping between domain entities and DTOs.  
+- Keep mappings centralized to avoid repetitive code inside controllers or services.
+
+---
+
+## CQRS Pattern
+
+- Commands and queries are handled via **MediatR** in the application layer.  
+- Write operations (commands) and read operations (queries) are separated to keep responsibilities clear and easier to test.
+
+---
+
+## Testing
+
+- Unit tests cover domain logic and application services.  
+- Integration tests can validate API endpoints, database interactions, and authentication flows.  
+- Run tests with:
+
+```bash
+dotnet test
+```
+
+---
+
+## Contributing
+
+- Fork the repository and create a feature branch.  
+- Follow existing coding patterns and architecture guidelines.  
+- Open a pull request with a clear description of the changes and any necessary migration or configuration steps.
+
+---
+
+## License
+
+This project is licensed under your chosen license. Update this section with the specific license (e.g., MIT, Apache 2.0).
