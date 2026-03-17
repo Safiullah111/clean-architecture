@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>VRLBIOVERISYS.Presentation</RootNamespace>
+	</PropertyGroup>
+
+
+	<ItemGroup>
+		<PackageReference Include="AspNetCore.Localizer.Json" Version="1.0.2" />
+		<PackageReference Include="AutoMapper" Version="16.1.1" />
+		<PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+		<PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="7.1.0" />
+		<PackageReference Include="Westwind.Globalization" Version="3.1.8" />
+		<PackageReference Include="Azure.Identity" Version="1.11.4" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VRLBioVeriSys.Application\VRLBioVeriSys.Application.csproj" />
+		<ProjectReference Include="..\VRLBioVeriSys.EntityFrameWork\VRLBioVeriSys.EntityFrameWork.csproj" />
+	</ItemGroup>
+
+</Project>

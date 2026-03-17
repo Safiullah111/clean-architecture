@@ -1,0 +1,41 @@
+﻿{
+  "WelcomeMessage": "Welcome to our application!",
+  "GoodbyeMessage": "Thank you for visiting. Goodbye!",
+  "VRLBioVeriSys_00001": "There is already an API with the same name: {name}",
+
+  "VRLBioVeriSys_Auth_User_Not_Found_404": "User not found with id : {id}.",
+  "VRLBioVeriSys_Auth_Invalid_Credential_403": "Invalid credentials email : {email}.",
+  "VRLBioVeriSys_Auth_User_Inactive_403": "User is inactive. Please contact support email : {email}.",
+  "VRLBioVeriSys_Auth_Account_Locked_403": "User account is locked. Please try again later email : {email}.",
+  "VRLBioVeriSys_Auth_Internal_Error_500": "An internal error occurred email : {email}.",
+  "VRLBioVeriSys_Auth_Refresh_Token_Not_Found_404": "Invalid refresh token : {email}.",
+  "VRLBioVeriSys_Auth_Refresh_Token_Revoked_403": "Refresh token has been revoked : {email}.",
+  "VRLBioVeriSys_Auth_Refresh_Token_Expired_401": "Refresh token has expired : {email}.",
+
+  "VRLBioVeriSys_User_Creation_Failed_400": "Failed to create user name : {name}.",
+  "VRLBioVeriSys_User_Successfully_Created_201": "User created successfully id : {id}.",
+  "VRLBioVeriSys_User_Update_Failed_400": "Failed to update user id : {id}.",
+  "VRLBioVeriSys_User_Successfully_Updated_200": "User updated successfully id : {id}.",
+  "VRLBioVeriSys_User_Retrieved_Successfully_200": "User retrieved successfully id : {id}.",
+  "VRLBioVeriSys_User_Deletion_Failed_400": "Failed to delete user id : {id}.",
+  "VRLBioVeriSys_User_Deleted_Successfully_200": "User deleted successfully id : {id}.",
+
+  "VRLBioVeriSys_Role_Not_Found_404": "Role not found id : {id}.",
+  "VRLBioVeriSys_Role_Creation_Failed_400": "Failed to create role name : {name}.",
+  "VRLBioVeriSys_Role_Successfully_Created_201": "Role created successfully id : {id}.",
+  "VRLBioVeriSys_Role_Update_Failed_400": "Failed to update role id : {id}.",
+  "VRLBioVeriSys_Role_Successfully_Updated_200": "Role updated successfully id : {id}.",
+  "VRLBioVeriSys_Role_Retrieved_Successfully_200": "Role retrieved successfully id : {id}.",
+  "VRLBioVeriSys_Role_Deletion_Failed_400": "Failed to delete role id : {id}.",
+  "VRLBioVeriSys_Role_Deleted_Successfully_200": "Role deleted successfully id : {id}.",
+
+  "VRLBioVeriSys_BiometricDevice_Not_Found_404": "Biometric device not found id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Already_Exists_409": "Biometric device already exists name : {name}.",
+  "VRLBioVeriSys_BiometricDevice_Creation_Failed_400": "Failed to create biometric device name : {name}.",
+  "VRLBioVeriSys_BiometricDevice_Successfully_Created_201": "Biometric device created successfully id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Update_Failed_400": "Failed to update biometric device id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Successfully_Updated_200": "Biometric device updated successfully id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Retrieved_Successfully_200": "Biometric device retrieved successfully id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Deletion_Failed_400": "Failed to delete biometric device id : {id}.",
+  "VRLBioVeriSys_BiometricDevice_Deleted_Successfully_200": "Biometric device deleted successfully id : {id}."
+}
